@@ -1,4 +1,4 @@
-namespace core;
+namespace ffi_cpp_core;
 
 import std;
 

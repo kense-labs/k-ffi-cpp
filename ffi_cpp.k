@@ -1,7 +1,7 @@
 namespace ffi_cpp;
 
 import std;
-import .internal.core;
+import .internal.ffi_cpp_core;
 
 struct BoundaryStatus {
     ok:              bool = false,
@@ -18,7 +18,7 @@ fn cpp_diagnostic(rc: i64) -> const u8[:] {
 
 // kind: 0=none, 1=invalid_arg, 2=out_of_range, 3=bad_alloc, 4=runtime_error, 5=unknown
 fn translate_exception(kind: i64) -> BoundaryStatus {
-    let sc = core::map_cpp_status(kind);
+    let sc = ffi_cpp_core::map_cpp_status(kind);
     if sc < 0 {
         return BoundaryStatus { ok: false, rc: 1, .. };
     }
