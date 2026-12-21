@@ -2,7 +2,7 @@ namespace ffi_cpp_core;
 
 import std;
 
-fn map_cpp_status(kind: i64) -> i64 {
+inline fn map_cpp_status(kind: i64) -> i64 {
     if kind == 0 { return 0; }
     if kind == 1 { return 10; } // invalid_argument
     if kind == 2 { return 20; } // out_of_range
